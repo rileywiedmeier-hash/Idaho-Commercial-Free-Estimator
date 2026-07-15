@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What's My Commercial Property Worth? | NAI Select</title>
+<style>
+  :root{
+    --black:#0a0a0a;
+    --black-2:#161616;
+    --black-3:#1f1f1f;
+    --red:#e11d2e;
+    --red-dark:#a3121f;
+    --white:#f5f5f5;
+    --gray:#9a9a9a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Segoe UI',Helvetica,Arial,sans-serif;
+    background:var(--black);
+    color:var(--white);
+    line-height:1.5;
+  }
+  a{color:inherit;}
+
+  /* Header */
+  header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:22px 6%;
+    border-bottom:1px solid var(--black-3);
+  }
+  .logo{
+    display:flex;
+    flex-direction:column;
+    line-height:1.1;
+  }
+  .logo .nai-logo{
+    width:150px;
+    height:auto;
+    display:block;
+  }
+  .logo .tag{
+    font-size:11px;
+    letter-spacing:2px;
+    color:var(--gray);
+    text-transform:uppercase;
+    margin-top:2px;
+  }
+  header .contact-btn{
+    border:1px solid var(--red);
+    color:var(--white);
+    padding:10px 20px;
+    border-radius:4px;
+    font-size:14px;
+    font-weight:600;
+    text-decoration:none;
+    transition:background .2s;
+  }
+  header .contact-btn:hover{background:var(--red);}
+
+  /* Hero */
+  .hero{
+    text-align:center;
+    padding:70px 6% 50px;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(225,29,46,0.15), transparent 60%),
+      var(--black);
+  }
+  .hero h1{
+    font-size:clamp(28px,5vw,48px);
+    font-weight:800;
+    max-width:800px;
+    margin:0 auto 16px;
+  }
+  .hero h1 .accent{color:var(--red);}
+  .hero p{
+    color:var(--gray);
+    max-width:560px;
+    margin:0 auto;
+    font-size:16px;
+  }
+
+  /* Form Card */
+  .wrap{
+    max-width:640px;
+    margin:-10px auto 60px;
+    padding:0 6%;
+  }
+  .card{
+    background:var(--black-2);
+    border:1px solid var(--black-3);
+    border-radius:12px;
+    padding:36px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.5);
+  }
+  .step-label{
+    font-size:12px;
+    letter-spacing:2px;
+    color:var(--red);
+    text-transform:uppercase;
+    font-weight:700;
+    margin-bottom:6px;
+  }
+  .card h2{
+    font-size:22px;
+    margin-bottom:22px;
+  }
+  .field{
+    margin-bottom:18px;
+  }
+  .field label{
+    display:block;
+    font-size:13px;
+    color:var(--gray);
+    margin-bottom:6px;
+  }
+  .field input, .field select{
+    width:100%;
+    background:var(--black-3);
+    border:1px solid #2c2c2c;
+    color:var(--white);
+    padding:12px 14px;
+    border-radius:6px;
+    font-size:15px;
+    outline:none;
+    transition:border-color .2s;
+  }
+  .field input:focus, .field select:focus{
+    border-color:var(--red);
+  }
+  .row2{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+  }
+  @media(max-width:520px){
+    .row2{grid-template-columns:1fr;}
+  }
+
+  .btn{
+    width:100%;
+    background:var(--red);
+    color:#fff;
+    border:none;
+    padding:15px;
+    border-radius:6px;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    letter-spacing:.5px;
+    transition:background .2s, transform .1s;
+    margin-top:6px;
+  }
+  .btn:hover{background:var(--red-dark);}
+  .btn:active{transform:scale(0.99);}
+  .btn.secondary{
+    background:transparent;
+    border:1px solid var(--red);
+  }
+  .btn.secondary:hover{background:rgba(225,29,46,0.1);}
+
+  .disclaimer{
+    font-size:11px;
+    color:#6b6b6b;
+    margin-top:14px;
+    text-align:center;
+  }
+
+  /* Results */
+  #results{display:none;}
+  .estimate-box{
+    text-align:center;
+    padding:26px 10px 10px;
+  }
+  .estimate-box .est-label{
+    font-size:13px;
+    color:var(--gray);
+    text-transform:uppercase;
+    letter-spacing:1.5px;
+    margin-bottom:10px;
+  }
+  .estimate-box .est-range{
+    font-size:clamp(26px,6vw,38px);
+    font-weight:800;
+    color:var(--white);
+    margin-bottom:6px;
+  }
+  .estimate-box .est-range .to{color:var(--red);margin:0 8px;}
+  .estimate-box .est-sub{
+    font-size:13px;
+    color:var(--gray);
+    margin-bottom:26px;
+  }
+  .divider{
+    height:1px;
+    background:var(--black-3);
+    margin:20px 0 24px;
+  }
+  .lead-note{
+    font-size:14px;
+    color:var(--white);
+    margin-bottom:16px;
+    text-align:center;
+  }
+  .lead-note strong{color:var(--red);}
+
+  footer{
+    text-align:center;
+    padding:30px 6% 50px;
+    color:var(--gray);
+    font-size:13px;
+  }
+  footer .agent{
+    color:var(--white);
+    font-weight:600;
+  }
+  footer a{color:var(--red);text-decoration:none;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <svg class="nai-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 199.9 46.5"><path d="M22.7,45.9,33.2,31.8V12.7H23V29L12,12.7H0V48H9.3V27.4Zm40,2.1H72V12.7H62.7ZM48.8,48H59.5V1.6L24.8,48h11L50.4,28.6V39.2l-7.4.1ZM82.6,37.4c0,4,3.1,5.6,6.6,5.6,2.3,0,5.8-.7,5.8-3.7,0-3.3-4.5-3.7-8.9-5s-8.9-2.9-8.9-8.5c0-6.1,5.8-9.1,11.2-9.1,6.2,0,12,2.7,12,9.7H94c-.2-3.5-2.7-4.5-5.8-4.5-2.1,0-4.5.9-4.5,3.4,0,2.3,1.4,2.6,8.9,4.5,2.2.6,8.9,1.9,8.9,8.7,0,5.5-4.3,9.6-12.5,9.6-6.6,0-12.8-3.3-12.7-10.6l6.3-.1Zm27,.6c.2,3.7,2,5.5,5.4,5.5,2.4,0,4.3-1.4,4.7-2.8H125c-1.7,5.1-5.3,7.3-10.2,7.3-6.8,0-11.1-4.7-11.1-11.4,0-6.5,4.5-11.5,11.1-11.5,7.4,0,10.9,6.2,10.5,12.9Zm9.7-3.8c-.6-3.1-1.8-4.6-4.8-4.6a4.84,4.84,0,0,0-5,4.6ZM129,17.4h5.9v30H129ZM144.6,38c.2,3.7,2,5.5,5.4,5.5,2.4,0,4.3-1.4,4.7-2.8H160c-1.7,5.1-5.3,7.3-10.2,7.3-6.8,0-11.1-4.7-11.1-11.4,0-6.5,4.5-11.5,11.1-11.5,7.4,0,10.9,6.2,10.5,12.9Zm9.7-3.8c-.6-3.1-1.8-4.6-4.8-4.6a4.84,4.84,0,0,0-5,4.6Zm24.2-.9a4.05,4.05,0,0,0-4.4-3.7c-3.8,0-5.1,3.8-5.1,7.1,0,3.1,1.2,6.8,5,6.8,2.8,0,4.4-1.7,4.8-4.4h5.8c-.8,5.8-4.8,8.9-10.4,8.9-6.5,0-10.9-4.6-10.9-11.1,0-6.8,4-11.8,11.1-11.8,5.1,0,9.9,2.7,10.2,8.2Zm17-7.6h4.4v4h-4.4V40.4c0,2,.5,2.5,2.5,2.5a5.24,5.24,0,0,0,1.8-.2v4.7a20,20,0,0,1-3.5.2c-3.6,0-6.8-.9-6.8-5.2V29.6h-3.6v-4h3.6V19.1h5.9l.1,6.6Z" transform="translate(0 -1.6)" fill="#fff"/></svg>
+    <div class="tag">Commercial Real Estate</div>
+  </div>
+  <a class="contact-btn" href="mailto:rileywiedmeier@gmail.com">Contact Riley</a>
+</header>
+
+<section class="hero">
+  <h1>What's Your Commercial <span class="accent">Property Worth?</span></h1>
+  <p>Get an instant ballpark estimate in under a minute, then connect with a local broker for a precise, no-obligation valuation.</p>
+</section>
+
+<div class="wrap">
+  <div class="card">
+
+    <div id="formStep">
+      <div class="step-label">Step 1 of 1</div>
+      <h2>Tell us about your property</h2>
+
+      <form id="valuationForm">
+        <div class="field">
+          <label for="address">Property Address / General Location</label>
+          <input type="text" id="address" placeholder="e.g. Meridian, ID" required>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="propType">Property Type</label>
+            <select id="propType" required>
+              <option value="" disabled selected>Select type</option>
+              <option value="retail">Retail</option>
+              <option value="restaurant">Restaurant / QSR</option>
+              <option value="office">Office</option>
+              <option value="industrial">Industrial / Flex</option>
+              <option value="multifamily">Multifamily</option>
+              <option value="mixed">Mixed-Use</option>
+              <option value="land">Land (vacant)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="market">Market Area</label>
+            <select id="market" required>
+              <option value="" disabled selected>Select area</option>
+              <option value="resort">Sun Valley / Ketchum / Hailey</option>
+              <option value="metro">Boise Metro (Meridian, Eagle, Nampa)</option>
+              <option value="other">Other Idaho</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row2" id="sqftRow">
+          <div class="field">
+            <label for="sqft">Building Size (sq ft)</label>
+            <input type="number" id="sqft" placeholder="e.g. 5000" min="1">
+          </div>
+          <div class="field">
+            <label for="condition">Condition</label>
+            <select id="condition" required>
+              <option value="" disabled selected>Select condition</option>
+              <option value="excellent">Excellent / New</option>
+              <option value="good">Good</option>
+              <option value="dated">Needs Updating</option>
+              <option value="distressed">Distressed / Value-Add</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field" id="acreageField" style="display:none;">
+          <label for="acres">Lot Size (acres)</label>
+          <input type="number" id="acres" placeholder="e.g. 1.5" min="0.01" step="0.01">
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" required>
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" required>
+        </div>
+
+        <button type="submit" class="btn">Get My Free Instant Estimate</button>
+        <div class="disclaimer">No, we won't spam you with emails — just a straightforward estimate and a real conversation if you want one.</div>
+        <div class="disclaimer">This is a preliminary, algorithm-based estimate for informational purposes only — not an appraisal or Broker Opinion of Value.</div>
+      </form>
+    </div>
+
+    <div id="results">
+      <div class="estimate-box">
+        <div class="est-label">Estimated Value Range</div>
+        <div class="est-range"><span id="lowVal"></span><span class="to">&ndash;</span><span id="highVal"></span></div>
+        <div class="est-sub" id="estSub"></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="lead-note">Want an exact number? <strong>Riley Wiedmeier, MBA</strong> at NAI Select can prepare a free, no-obligation Broker Opinion of Value based on recent comps and current market conditions.</div>
+
+      <button class="btn" id="sendLeadBtn">Send My Info to Riley</button>
+      <button class="btn secondary" id="startOverBtn" style="margin-top:10px;">Start Over</button>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="agent">Riley Wiedmeier, MBA</div>
+  <div>NAI Select &middot; Commercial Real Estate</div>
+  <div style="margin-top:6px;"><a href="mailto:rileywiedmeier@gmail.com">rileywiedmeier@gmail.com</a></div>
+</footer>
+
+<script>
+  const propType = document.getElementById('propType');
+  const sqftRow = document.getElementById('sqftRow');
+  const acreageField = document.getElementById('acreageField');
+  const sqftInput = document.getElementById('sqft');
+  const acresInput = document.getElementById('acres');
+
+  // Pricing assumptions (illustrative, $/sqft ranges by property type)
+  const baseRates = {
+    retail:      [150, 275],
+    restaurant:  [200, 350],
+    office:      [120, 220],
+    industrial:  [90, 160],
+    multifamily: [140, 240],
+    mixed:       [130, 230]
+  };
+
+  // Land: $/acre ranges by market
+  const landRates = {
+    resort: [400000, 1200000],
+    metro:  [200000, 600000],
+    other:  [50000, 200000]
+  };
+
+  const marketMultiplier = { resort: 1.4, metro: 1.0, other: 0.85 };
+  const conditionMultiplier = { excellent: 1.15, good: 1.0, dated: 0.85, distressed: 0.65 };
+
+  propType.addEventListener('change', () => {
+    if (propType.value === 'land') {
+      sqftRow.style.display = 'none';
+      sqftInput.removeAttribute('required');
+      acreageField.style.display = 'block';
+      acresInput.setAttribute('required', 'required');
+    } else {
+      sqftRow.style.display = 'grid';
+      sqftInput.setAttribute('required', 'required');
+      acreageField.style.display = 'none';
+      acresInput.removeAttribute('required');
+    }
+  });
+
+  function formatMoney(n) {
+    if (n >= 1000000) return '$' + (n / 1000000).toFixed(2).replace(/\.00$/, '') + 'M';
+    return '$' + Math.round(n / 1000) + 'K';
+  }
+
+  let lastEstimate = {};
+
+  document.getElementById('valuationForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const type = propType.value;
+    const market = document.getElementById('market').value;
+    const condition = document.getElementById('condition').value;
+    const address = document.getElementById('address').value;
+    const name = document.getElementById('name').value;
+    const phone = document.getElementById('phone').value;
+    const email = document.getElementById('email').value;
+
+    let low, high, subtext;
+
+    if (type === 'land') {
+      const acres = parseFloat(acresInput.value) || 0;
+      const [rLow, rHigh] = landRates[market];
+      const condMult = conditionMultiplier[condition] || 1;
+      low = acres * rLow * condMult;
+      high = acres * rHigh * condMult;
+      subtext = acres + ' acre(s) &middot; land value estimate';
+    } else {
+      const sqft = parseFloat(sqftInput.value) || 0;
+      const [rLow, rHigh] = baseRates[type];
+      const mMult = marketMultiplier[market] || 1;
+      const cMult = conditionMultiplier[condition] || 1;
+      low = sqft * rLow * mMult * cMult;
+      high = sqft * rHigh * mMult * cMult;
+      subtext = sqft.toLocaleString() + ' sq ft &middot; based on comparable ' + type + ' properties';
+    }
+
+    document.getElementById('lowVal').textContent = formatMoney(low);
+    document.getElementById('highVal').textContent = formatMoney(high);
+    document.getElementById('estSub').innerHTML = subtext;
+
+    lastEstimate = { type, market, condition, address, name, phone, email, low, high,
+      sqft: sqftInput.value, acres: acresInput.value };
+
+    document.getElementById('formStep').style.display = 'none';
+    document.getElementById('results').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  document.getElementById('sendLeadBtn').addEventListener('click', function() {
+    const d = lastEstimate;
+    const subject = encodeURIComponent('New Property Valuation Lead: ' + (d.address || ''));
+    const body = encodeURIComponent(
+      'New lead from "What\'s My Commercial Property Worth?"\n\n' +
+      'Name: ' + d.name + '\n' +
+      'Phone: ' + d.phone + '\n' +
+      'Email: ' + d.email + '\n' +
+      'Property Address/Area: ' + d.address + '\n' +
+      'Property Type: ' + d.type + '\n' +
+      'Market: ' + d.market + '\n' +
+      'Condition: ' + d.condition + '\n' +
+      (d.type === 'land' ? 'Acreage: ' + d.acres : 'Sq Ft: ' + d.sqft) + '\n' +
+      'Instant Estimate Range: ' + formatMoney(d.low) + ' - ' + formatMoney(d.high) + '\n'
+    );
+    window.location.href = 'mailto:rileywiedmeier@gmail.com?subject=' + subject + '&body=' + body;
+  });
+
+  document.getElementById('startOverBtn').addEventListener('click', function() {
+    document.getElementById('valuationForm').reset();
+    sqftRow.style.display = 'grid';
+    acreageField.style.display = 'none';
+    document.getElementById('results').style.display = 'none';
+    document.getElementById('formStep').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+
+</body>
+</html>
